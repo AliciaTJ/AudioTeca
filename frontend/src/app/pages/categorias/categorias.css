@@ -1,0 +1,173 @@
+
+
+/* ==============================
+   CABECERA COMÚN
+================================ */
+
+.cabecera {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 125px;
+  margin-bottom: 45px;
+  padding: 0 220px;
+  text-align: center;
+}
+
+.cabecera h1 {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #a78bfa;
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+.cabecera p {
+  margin: 12px 0 0;
+  color: #94a3b8;
+  font-size: 1.1rem;
+}
+
+/* Enlace volver al inicio */
+
+.volver-inicio {
+  position: absolute;
+  top: 10px;
+  left: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #c4b5fd;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.volver-inicio:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.volver-inicio .icono {
+  font-size: 1rem;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+  .cabecera {
+    min-height: 110px;
+    padding: 0;
+    margin-bottom: 30px;
+  }
+
+  .cabecera h1 {
+    font-size: 2.3rem;
+  }
+
+  .volver-inicio {
+    top: -25px;
+    font-size: 0.9rem;
+  }
+}
+
+.contenido {
+  min-height: 100vh;
+  padding: 40px 30px;
+  box-sizing: border-box;
+
+  background: linear-gradient(135deg, #0f172a, #111827, #1e1b4b);
+  color: #f1f5f9;
+
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.menu {
+  display: grid;
+      grid-template-columns: repeat(2, 280px);
+      justify-content: center;
+      gap: 25px;
+}
+
+.boton-menu {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 80px;
+  padding: 24px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+   width: 100%;
+   max-width: 300px;
+
+  border: 2px solid #64748b;
+  border-radius: 16px;
+  background: #1f2937;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.boton-menu:not(:disabled):hover {
+  background: #374151;
+  border-color: #ffffff;
+}
+
+.boton-menu:focus-visible {
+  outline: 4px solid #facc15;
+  outline-offset: 4px;
+}
+
+.boton-menu:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.icono {
+  font-size: 2.5rem;
+}
+
+.pendiente {
+  font-size: 0.9rem;
+  font-weight: normal;
+}
+
+@media (max-width: 600px) {
+  .inicio {
+    padding: 24px 16px;
+  }
+
+  .cabecera {
+    margin-bottom: 28px;
+  }
+
+  .cabecera p {
+    font-size: 1.2rem;
+  }
+
+  .menu {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .boton-menu {
+    min-height: 130px;
+    font-size: 1.4rem;
+  }
+
+
+@media (max-width: 800px) {
+
+  .inicio {
+    padding: 25px 15px;
+  }
+
+}

@@ -1,0 +1,70 @@
+
+
+  <header class="cabecera">
+
+
+    <h1>AudioTeca</h1>
+    <p>Tu espacio de vídeos accesibles</p>
+  </header>
+  <main class="inicio">
+  <section class="menu" aria-label="Menú principal">
+
+<a
+      class="boton-menu"
+      routerLink="/biblioteca"
+      aria-label="Abrir la biblioteca de vídeos">
+
+      <span class="icono" aria-hidden="true">📚</span>
+      <span>Biblioteca</span>
+
+    </a>
+    <a class="boton-menu"
+       [routerLink]="['/biblioteca']"
+       [queryParams]="{ favoritos: true }">
+      <span class="icono" aria-hidden="true">❤️</span>
+      <span>Mis favoritos</span>
+    </a>
+
+    <a class="boton-menu"  routerLink="/categorias"
+            aria-label="Abrir la biblioteca de vídeos por categorias">
+      <span class="icono" aria-hidden="true">🗂️</span>
+      <span>Categorías</span>
+    </a>
+
+
+    <a class="boton-menu"      [routerLink]="['/biblioteca']"
+       [queryParams]="{ seguirviendo: true }">
+      <span class="icono" aria-hidden="true">▶️</span>
+      <span>Continuar viendo</span>
+    </a>
+
+  </section>
+
+  <section class="incluir" aria-label="incluir">
+    <br/>
+    <p>Incluir nuevo video:</p>
+    <input type="text" name="enlace" id ="url" #url>
+
+      <select
+        id="categoria"
+        name="categoria"
+        #categoria>
+        <option value="" selected disabled>Selecciona una categoría</option>
+        <option value="PELICULA">Película</option>
+        <option value="HISTORIA">Historia</option>
+        <option value="PODCAST">Podcast</option>
+        <option value="MUSICA">Música</option>
+        <option value="AUDIOLIBRO">Audiolibro</option>
+        <option value="OTROS">Otros</option>
+      </select>
+
+
+    <button
+      class="boton-incluir"
+      type="button"
+      (click)="incluirVideo(url.value, categoria.value)">
+      <span>Incluir vídeo</span>
+    </button>
+
+  </section>
+</main>

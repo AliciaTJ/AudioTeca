@@ -1,0 +1,319 @@
+
+/* ==============================
+   CABECERA COMÚN
+================================ */
+
+.cabecera {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 125px;
+  margin-bottom: 45px;
+  padding: 0 220px;
+  text-align: center;
+}
+
+.cabecera h1 {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #a78bfa;
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+.cabecera p {
+  margin: 12px 0 0;
+  color: #94a3b8;
+  font-size: 1.1rem;
+}
+
+/* Enlace volver al inicio */
+
+.volver-inicio {
+  position: absolute;
+  top: 10px;
+  left: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #c4b5fd;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.volver-inicio:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.volver-inicio .icono {
+  font-size: 1rem;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+  .cabecera {
+    min-height: 110px;
+    padding: 0;
+    margin-bottom: 30px;
+  }
+
+  .cabecera h1 {
+    font-size: 2.3rem;
+  }
+
+  .volver-inicio {
+    top: -25px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ==============================
+   PANTALLA PRINCIPAL
+================================ */
+
+.inicio {
+  min-height: 100vh;
+  padding: 40px 30px;
+  box-sizing: border-box;
+
+  background: linear-gradient(135deg, #0f172a, #111827, #1e1b4b);
+  color: #f1f5f9;
+
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* ==============================
+   MENÚ PRINCIPAL
+================================ */
+
+.menu {
+  max-width: 1100px;
+  margin: 0 auto 45px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Botones y enlaces del menú */
+
+.boton-menu {
+  min-height: 110px;
+  padding: 25px;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(145deg, #1e293b, #172033);
+  border: 1px solid #334155;
+  border-radius: 16px;
+
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: transform 0.25s,
+              border-color 0.25s,
+              box-shadow 0.25s;
+}
+
+.boton-menu:hover:not(:disabled) {
+  transform: translateY(-4px);
+
+  border-color: #8b5cf6;
+
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.18);
+}
+
+/* Iconos */
+
+.icono {
+  font-size: 2rem;
+}
+
+/* Opciones pendientes */
+
+.pendiente {
+  margin-left: auto;
+
+  padding: 5px 10px;
+
+  background: #334155;
+  color: #94a3b8;
+
+  border-radius: 20px;
+
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+/* Botones deshabilitados */
+
+.boton-menu:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   FORMULARIO INCLUIR VÍDEO
+================================ */
+
+.incluir {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  padding: 22px 25px;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  background: linear-gradient(145deg, #1e293b, #172033);
+  border: 1px solid #334155;
+  border-radius: 16px;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Texto */
+
+.incluir p {
+  margin: 0;
+
+  color: #c4b5fd;
+  font-size: 1rem;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+/* Input */
+
+.incluir input {
+  flex: 2;
+  min-width: 0;
+}
+
+/* Selector */
+
+.incluir select {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* Input y selector */
+
+.incluir input,
+.incluir select {
+  box-sizing: border-box;
+
+  padding: 13px 15px;
+
+  background: #0f172a;
+  color: #f1f5f9;
+
+  border: 1px solid #475569;
+  border-radius: 9px;
+
+  font-size: 0.95rem;
+
+  transition: border-color 0.2s,
+              box-shadow 0.2s;
+}
+
+/* Opciones del selector */
+
+.incluir select option {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+/* Foco */
+
+.incluir input:focus,
+.incluir select:focus {
+  outline: none;
+
+  border-color: #8b5cf6;
+
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+}
+
+/* Botón incluir */
+
+.boton-incluir {
+  padding: 13px 22px;
+
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: white;
+
+  border: none;
+  border-radius: 9px;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition: transform 0.2s,
+              box-shadow 0.2s;
+}
+
+.boton-incluir:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 18px rgba(139, 92, 246, 0.35);
+}
+
+.boton-incluir:active {
+  transform: translateY(0);
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 800px) {
+
+  .inicio {
+    padding: 25px 15px;
+  }
+
+  .menu {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .incluir {
+    flex-wrap: wrap;
+  }
+
+  .incluir p {
+    width: 100%;
+  }
+
+  .incluir input {
+    flex: 1 1 100%;
+  }
+
+  .incluir select {
+    flex: 1;
+  }
+
+  .boton-incluir {
+    width: 100%;
+  }
+}

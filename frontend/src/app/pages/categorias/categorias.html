@@ -1,0 +1,59 @@
+
+  <header class="cabecera">
+
+    <a
+      class="volver-inicio"
+      routerLink="/">
+    <span class="icono" aria-hidden="true">⬅️</span>
+    <span>Volver al inicio</span>
+    </a>
+    <h1>AudioTeca</h1>
+    <p>Tu espacio de vídeos accesibles</p>
+  </header>
+
+
+  <main class="contenido">
+  <section class="menu" aria-label="Categorias">
+
+    <a class="boton-menu"
+       [routerLink]="['/biblioteca']"
+       [queryParams]="{ categoria: 'PODCAST' }">
+      <span class="icono">🎧</span>
+      <span>Podcasts</span>
+    </a>
+
+    <a class="boton-menu"
+       [routerLink]="['/biblioteca']"
+       [queryParams]="{ categoria: 'AUDIOLIBRO' }">
+      <span class="icono" aria-hidden="true">📚</span>
+      <span>Audiolibros</span>
+    </a>
+    <a class="boton-menu"
+                [routerLink]="['/biblioteca']"
+                [queryParams]="{ categoria: 'PELICULA' }">
+    <span class="icono">🎬</span>
+    <span>Películas</span>
+  </a>
+    <a class="boton-menu"
+       [routerLink]="['/biblioteca']"
+       [queryParams]="{ categoria: 'HISTORIA' }">
+      <span class="icono">❤️</span>
+      <span>Historias</span>
+    </a>
+    <a class="boton-menu"
+       [routerLink]="['/biblioteca']"
+       [queryParams]="{ categoria: 'MUSICA' }">
+      <span class="icono" aria-hidden="true">🎼  </span>
+      <span>Musica</span>
+      </a>
+
+    <a class="boton-menu"
+       [routerLink]="['/biblioteca']"
+       [queryParams]="{ categoria: 'OTROS' }">
+      <span class="icono" aria-hidden="true">💡 </span>
+      <span>Otros</span>
+    </a>
+
+  </section>
+
+</main>

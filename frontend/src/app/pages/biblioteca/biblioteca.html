@@ -1,0 +1,95 @@
+
+<header class="cabecera">
+  <a
+    class="volver-inicio"
+    routerLink="/"
+  >
+    <span class="icono" aria-hidden="true">⬅️</span>
+    <span>Volver al inicio</span>
+  </a>
+  <h1>AudioTeca</h1>
+  <p>Tu espacio de vídeos accesibles</p>
+</header>
+
+
+<main class="contenido">
+
+  <p *ngIf="cargando">Cargando vídeos...</p>
+
+  <p *ngIf="error" class="error">
+    {{ error }}
+  </p>
+
+  <p *ngIf="!cargando && !error && videos.length === 0">
+    Todavía no hay vídeos en tu audioteca.
+  </p>
+
+  <p>Total de vídeos: {{ videos.length }}</p>
+  <section class="galeria" *ngIf="!cargando && !error">
+
+    <article
+      class="tarjeta"
+      *ngFor="let video of videos"
+      (click)="abrirVideo(video)"
+      (keydown.enter)="abrirVideo(video)"
+      tabindex="0"
+      role="button"
+      [attr.aria-label]="'Reproducir ' + video.video.titulo"
+    >
+
+      <img
+        class="miniatura"
+        [src]="video.video.urlMiniatura"
+        [alt]="'Miniatura de ' + video.video.titulo">
+
+      <div class="informacion">
+        <h2>{{ video.video.titulo }}</h2>
+        <p>{{ video.tipo }}</p>
+      </div>
+
+    </article>
+
+  </section>
+  <section
+  class="reproductor pantalla-completa"
+  *ngIf="videoSeleccionado"
+>
+  <div class="reproductor-cabecera">
+    <h2>{{ videoSeleccionado?.video.titulo }}</h2>
+
+    <div class="funcionalidades">
+      <button
+        type="button"
+        (click)="incluirFavoritos(videoSeleccionado.id)"
+        aria-label="Añadir a favoritos"
+      >
+        <span>FAVORITOS</span>
+        <span class="icono" >🌟</span>
+      </button>
+
+      <button
+        type="button"
+        *ngIf="videoSeleccionado"
+        (click)="eliminarVideo(videoSeleccionado.id)"
+        aria-label="Eliminar video"
+      >
+        <span>ELIMINAR</span>
+        <span class="icono">🗑️</span>
+      </button>
+    </div>
+    <button
+      type="button"
+      (click)="cerrarReproductor()"
+      aria-label="Cerrar reproductor"
+    >
+      ✕ Cerrar
+    </button>
+  </div>
+
+    <div class="zona-video">
+      <div id="reproductor-youtube"></div>
+    </div>
+  </section>
+
+
+</main>
