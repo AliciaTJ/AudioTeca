@@ -85,29 +85,20 @@
   background: #1e1e1e;
   border-radius: 12px;
 }
-
 .reproductor-cabecera {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
 }
 
 .reproductor-cabecera h2 {
-  margin: 0;
-  color: white;
+  text-align: center;
 }
 
 .reproductor-cabecera button {
-  padding: 10px 16px;
-  border: none;
-  border-radius: 6px;
-  background: #673ab7;
-  color: white;
-  cursor: pointer;
+  width: 100%;
 }
-
 .reproductor-cabecera button:hover {
   background: #7e57c2;
 }

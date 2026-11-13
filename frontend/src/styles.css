@@ -1,1 +1,30 @@
-/* You can add global styles to this file, and also import other style files */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background: #141414;
+}
+
+body, app-root {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+}
+@media (max-width: 600px) {
+  .reproductor-cabecera {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .reproductor-cabecera button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .pantalla-completa {
+    padding: 10px;
+  }
+}

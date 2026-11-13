@@ -58,31 +58,36 @@
     <h2>{{ videoSeleccionado?.video.titulo }}</h2>
 
     <div class="funcionalidades">
+
       <button
         type="button"
-        (click)="incluirFavoritos(videoSeleccionado.id)"
-        aria-label="Añadir a favoritos"
+        class="btn-eliminar"
+        (click)="eliminarVideo(videoSeleccionado.id)"
+        aria-label="Eliminar vídeo"
       >
-        <span>FAVORITOS</span>
-        <span class="icono" >🌟</span>
+        <span>ELIMINAR VÍDEO</span>
+        <span class="icono" aria-hidden="true">🗑️</span>
       </button>
 
       <button
         type="button"
-        *ngIf="videoSeleccionado"
-        (click)="eliminarVideo(videoSeleccionado.id)"
-        aria-label="Eliminar video"
+        class="btn-favoritos"
+        (click)="incluirFavoritos(videoSeleccionado.id)"
+        aria-label="Añadir vídeo a favoritos"
       >
-        <span>ELIMINAR</span>
-        <span class="icono">🗑️</span>
+        <span>AÑADIR A FAVORITOS</span>
+        <span class="icono" aria-hidden="true">★</span>
       </button>
+
     </div>
+
     <button
       type="button"
+      class="btn-cerrar"
       (click)="cerrarReproductor()"
       aria-label="Cerrar reproductor"
     >
-      ✕ Cerrar
+      ✕ CERRAR REPRODUCTOR
     </button>
   </div>
 

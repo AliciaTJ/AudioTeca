@@ -1,5 +1,26 @@
 
 /* ==============================
+   CONTENEDOR PRINCIPAL
+================================ */
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #0f172a, #111827, #1e1b4b);
+  color: #f1f5f9;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+/* ==============================
    CABECERA COMÚN
 ================================ */
 
@@ -38,8 +59,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  cursor: pointer;
-  z-index: 10;
+
   color: #c4b5fd;
   text-decoration: none;
   font-size: 1rem;
@@ -53,47 +73,21 @@
 .volver-inicio .icono {
   font-size: 1rem;
 }
-
-
-/* Responsive */
-
-@media (max-width: 800px) {
-  .cabecera {
-    min-height: 110px;
-    padding: 0;
-    margin-bottom: 30px;
-  }
-
-  .cabecera h1 {
-    font-size: 2.3rem;
-  }
-
-  .volver-inicio {
-    top: -25px;
-    font-size: 0.9rem;
-  }
-}
-
-
 /* ==============================
-   MENSAJES
+   CONTENIDO
 ================================ */
 
 .contenido {
-  min-height: 100vh;
+  min-height: calc(100vh - 125px);
   padding: 40px 30px;
-  box-sizing: border-box;
-
-  background: linear-gradient(135deg, #0f172a, #111827, #1e1b4b);
-  color: #f1f5f9;
-
-  font-family: 'Segoe UI', Arial, sans-serif;
+  background: transparent;
 }
+
 .contenido > p {
+  margin: 20px 0;
   text-align: center;
   color: #cbd5e1;
   font-size: 1rem;
-  margin: 20px 0;
 }
 
 .contenido .error {
@@ -106,12 +100,12 @@
 ================================ */
 
 .galeria {
-  max-width: 1400px;
-  margin: 30px auto;
-
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 25px;
+
+  max-width: 1400px;
+  margin: 30px auto;
 }
 
 /* ==============================
@@ -120,23 +114,20 @@
 
 .tarjeta {
   overflow: hidden;
-
   background: linear-gradient(145deg, #1e293b, #172033);
   border: 1px solid #334155;
   border-radius: 16px;
-
   cursor: pointer;
 
-  transition: transform 0.25s,
-              border-color 0.25s,
-              box-shadow 0.25s;
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
 }
 
 .tarjeta:hover {
   transform: translateY(-5px);
-
   border-color: #8b5cf6;
-
   box-shadow: 0 8px 25px rgba(139, 92, 246, 0.2);
 }
 
@@ -149,11 +140,9 @@
 
 .miniatura {
   display: block;
-
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-
   background: #0f172a;
 }
 
@@ -165,17 +154,14 @@
 
 .informacion h2 {
   margin: 0 0 12px;
-
   color: #e2e8f0;
   font-size: 1.05rem;
   font-weight: 700;
-
   line-height: 1.4;
 }
 
 .informacion p {
   display: inline-block;
-
   margin: 0;
   padding: 5px 12px;
 
@@ -196,7 +182,6 @@
 .reproductor {
   max-width: 1200px;
   margin: 40px auto;
-
   padding: 25px;
 
   background: linear-gradient(145deg, #1e293b, #172033);
@@ -206,68 +191,129 @@
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
 }
 
-/* Cabecera reproductor */
+/* Cabecera del reproductor */
 
 .reproductor-cabecera {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 14px;
 
   margin-bottom: 22px;
+  flex-shrink: 0;
 }
 
 .reproductor-cabecera h2 {
+  flex-basis: 100%;
+  width: 100%;
   margin: 0;
- flex-basis: 100%;
+
   color: #c4b5fd;
   font-size: 1.5rem;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
-
-/* Funcionalidades */
+/* ==============================
+   BOTONES ACCESIBLES
+================================ */
 
 .funcionalidades {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  max-width: 420px;
 }
 
-/* Botones reproductor */
+/* Estilo común */
 
 .reproductor button {
-  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
 
-  background: linear-gradient(135deg, #8b5cf6, #6366f1);
-  color: white;
+  width: 100%;
+  min-height: 60px;
+  padding: 14px 20px;
 
-  border: none;
-  border-radius: 9px;
+  color: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 12px;
 
-  font-size: 0.7rem;
-  font-weight: 300;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
 
   cursor: pointer;
-
-  transition: transform 0.2s,
-              box-shadow 0.2s,
-              background 0.2s;
+  transition: background-color 0.2s ease;
 }
 
-.reproductor button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 18px rgba(139, 92, 246, 0.3);
+/* FAVORITOS: VERDE */
+
+.btn-favoritos {
+  background: #166534;
+  border-color: #4ade80 !important;
 }
+
+.btn-favoritos:hover {
+  background: #14532d;
+}
+
+/* ELIMINAR: ROJO */
+
+.btn-eliminar {
+  background: #991b1b;
+  border-color: #fca5a5 !important;
+}
+
+.btn-eliminar:hover {
+  background: #7f1d1d;
+}
+
+/* CERRAR: GRIS OSCURO */
+
+.reproductor button.btn-cerrar {
+  width: 100%;
+  max-width: 420px;
+  min-height: 60px;
+  margin-top: 8px;
+
+  background: #334155;
+  color: #ffffff;
+  border: 2px solid #e2e8f0 !important;
+}
+
+.reproductor button.btn-cerrar:hover {
+  background: #1e293b;
+}
+
+/* ICONOS */
+
+.reproductor .icono {
+  font-size: 1.4rem;
+  margin-left: 4px;
+}
+
+/* FOCO VISIBLE AL NAVEGAR CON TECLADO */
+
+.reproductor button:focus-visible {
+  outline: 4px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* ESTADO AL PULSAR */
 
 .reproductor button:active {
-  transform: translateY(0);
+  filter: brightness(0.85);
 }
-
 /* Iconos */
 
 .reproductor .icono {
-  margin-left: 6px;
+  margin-left: 4px;
   font-size: 1rem;
 }
 
@@ -281,14 +327,18 @@
   background: #475569;
 }
 
-/* Zona de vídeo */
+/* ==============================
+   ZONA DE VÍDEO
+================================ */
 
 .zona-video {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
+
   overflow: hidden;
   background: #000;
+
   border-radius: 12px;
   border: 1px solid #334155;
 }
@@ -296,96 +346,54 @@
 .zona-video iframe {
   position: absolute;
   inset: 0;
-
   width: 100%;
   height: 100%;
-
   border: none;
 }
 
 /* ==============================
-   RESPONSIVE
+   REPRODUCTOR A PANTALLA COMPLETA
 ================================ */
 
-@media (max-width: 800px) {
-
-  .contenido {
-    padding: 25px 15px;
-  }
-
-  .galeria {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 15px;
-  }
-
-  .reproductor {
-    padding: 15px;
-  }
-
-  .reproductor-cabecera {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .funcionalidades {
-    flex-wrap: wrap;
-  }
-
-  .reproductor-cabecera > button {
-    align-self: flex-start;
-  }
-}
-
-@media (max-width: 480px) {
-
-  .galeria {
-    grid-template-columns: 1fr;
-  }
-
-  .funcionalidades button {
-    flex: 1;
-  }
-}
-/* REPRODUCTOR A PANTALLA COMPLETA */
 .pantalla-completa {
   position: fixed;
   inset: 0;
   z-index: 9999;
 
-  width: 100vw;
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   max-width: none;
 
   margin: 0;
   padding: 20px;
-  box-sizing: border-box;
-
-  display: flex;
-  flex-direction: column;
 
   background: #0f172a;
   border: none;
   border-radius: 0;
+
+  overflow: auto;
 }
 
-/* Iframe de YouTube */
+.pantalla-completa .reproductor-cabecera {
+  flex-shrink: 0;
+}
 
 .pantalla-completa .zona-video {
   flex: 1;
   min-height: 0;
   width: 100%;
+  aspect-ratio: auto;
   position: relative;
   overflow: hidden;
   background: #000;
 }
-.pantalla-completa .zona-video {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  aspect-ratio: auto; /* Desactiva la proporción fija en pantalla completa para que llene el flex */
-}
 
-/* Selectores con ::ng-deep para penetrar la encapsulación de Angular en elementos dinámicos */
+/* YouTube inserta el iframe dinámicamente */
+
 ::ng-deep .pantalla-completa .zona-video iframe,
 ::ng-deep .pantalla-completa .zona-video #reproductor-youtube {
   position: absolute !important;
@@ -394,17 +402,146 @@
   height: 100% !important;
   border: none !important;
 }
-/* Forzar que tanto el iframe como el contenedor de la API ocupen todo el espacio */
-.zona-video iframe,
-.zona-video #reproductor-youtube {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  border: none !important;
-}
-/* Cabecera */
 
-.pantalla-completa .reproductor-cabecera {
-  flex-shrink: 0;
+/* ==============================
+   RESPONSIVE: TABLET Y MÓVIL
+================================ */
+
+@media (max-width: 800px) {
+
+  /* Cabecera */
+
+  .cabecera {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    min-height: auto;
+    padding: 16px 15px 22px;
+    margin: 0;
+  }
+
+  .cabecera h1 {
+    font-size: 2.3rem;
+  }
+
+  .cabecera p {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .volver-inicio {
+    position: static;
+    align-self: flex-start;
+    font-size: 0.9rem;
+  }
+
+  /* Contenido */
+
+  .contenido {
+    min-height: calc(100vh - 150px);
+    padding: 25px 15px;
+  }
+
+  /* Galería */
+
+  .galeria {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+  }
+
+  /* Reproductor */
+
+  .pantalla-completa {
+    padding: 12px;
+  }
+
+  .reproductor-cabecera {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+  .reproductor-cabecera h2 {
+    flex-basis: auto;
+    width: 100%;
+    font-size: 1.25rem;
+    text-align: left;
+  }
+
+  /* Favoritos y eliminar aparecen debajo del título */
+.funcionalidades {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: none;
+  gap: 14px;
+}
+
+.reproductor button {
+  min-height: 60px;
+  font-size: 18px;
+}
+
+.reproductor button.btn-cerrar {
+  max-width: none;
+}
+  /* Cerrar ocupa toda la fila */
+
+  .reproductor-cabecera > button {
+    align-self: stretch;
+    width: 100%;
+  }
+
+  /* Controles cómodos para tocar */
+
+  .reproductor button {
+    min-height: 44px;
+    padding: 10px;
+    font-size: 0.8rem;
+  }
+
+  /* Vídeo */
+
+  .pantalla-completa .zona-video {
+    min-height: 180px;
+  }
+}
+
+/* ==============================
+   RESPONSIVE: MÓVILES PEQUEÑOS
+================================ */
+
+@media (max-width: 480px) {
+
+  .cabecera h1 {
+    font-size: 2rem;
+  }
+
+  .contenido {
+    padding: 20px 12px;
+  }
+
+  .galeria {
+    grid-template-columns: 1fr;
+  }
+
+  .pantalla-completa {
+    padding: 10px;
+  }
+
+  .reproductor-cabecera h2 {
+    font-size: 1.1rem;
+  }
+
+  .funcionalidades {
+    grid-template-columns: 1fr;
+  }
+
+  .pantalla-completa .zona-video {
+    min-height: 150px;
+  }
 }

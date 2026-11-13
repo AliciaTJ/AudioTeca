@@ -10,7 +10,7 @@ import { VideoDTO } from '../models/video-dto';
 })
 export class VideoService {
 
-  private apiUrl = 'http://localhost:8080/api/audioteca';
+private apiUrl = 'http://192.168.1.132:8080/api/audioteca';
 
   constructor(private http: HttpClient) {}
 

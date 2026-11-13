@@ -1,6 +1,27 @@
 
 
 /* ==============================
+   CONTENEDOR PRINCIPAL
+================================ */
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #0f172a, #111827, #1e1b4b);
+  color: #f1f5f9;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+/* ==============================
    CABECERA COMÚN
 ================================ */
 
