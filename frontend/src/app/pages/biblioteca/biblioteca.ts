@@ -5,12 +5,11 @@ import {
   ChangeDetectorRef,
   OnDestroy
 } from '@angular/core';
-
+import { Observable, Subscription, switchMap, take } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { Video } from '../../models/video';
 import { VideoService } from '../../services/video.service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Observable, Subscription } from 'rxjs';
 import { ProgresoVideo } from '../../models/progreso-video';
 import { VideoDTO } from '../../models/video-dto';
 declare var YT: any;
@@ -276,22 +275,87 @@ progresos: VideoDTO[] = [];
 
   }
 
-  // CERRAR REPRODUCTOR
 
-  cerrarReproductor(): void {
+// CERRAR REPRODUCTOR
 
-    this.guardarProgresoActual();
+cerrarReproductor(): void {
 
-    if (this.player) {
-      this.player.destroy();
-      this.player = null;
+  if (!this.player || this.idVideoActual === null) {
+    this.videoSeleccionado = null;
+    return;
+  }
+
+  const id = this.idVideoActual;
+
+  try {
+
+    const posicion = Math.floor(this.player.getCurrentTime());
+    const duracion = Math.floor(this.player.getDuration());
+
+    if (duracion > 0) {
+
+      this.videoService.guardarProgreso(
+        id,
+        posicion,
+        duracion
+      ).pipe(
+
+        take(1),
+
+        switchMap(() => this.videoService.obtenerTodos())
+
+      ).subscribe({
+
+        next: (datos) => {
+
+          this.videos = datos;
+
+          this.cdf.detectChanges();
+
+          this.finalizarReproductor();
+
+        },
+
+        error: (error) => {
+
+          console.error('Error al guardar o actualizar la biblioteca:', error);
+
+          this.finalizarReproductor();
+
+        }
+
+      });
+
+      return;
+
     }
 
-    this.videoSeleccionado = null;
-    this.idVideoActual = null;
+  } catch (error) {
+
+    console.error('Error al obtener el progreso:', error);
 
   }
 
+  this.finalizarReproductor();
+
+}
+
+
+// FINALIZAR REPRODUCTOR
+
+private finalizarReproductor(): void {
+
+  if (this.player) {
+    this.player.destroy();
+    this.player = null;
+  }
+
+  this.videoSeleccionado = null;
+  this.idVideoActual = null;
+
+  this.cdf.detectChanges();
+
+}
   // ELIMINAR VÍDEO
 
   eliminarVideo(id: number): void {
