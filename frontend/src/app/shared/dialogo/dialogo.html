@@ -1,0 +1,36 @@
+
+<div class="dialogo-fondo"  *ngIf="visible">
+  <section
+    class="dialogo"
+    [ngClass]="'dialogo-' + tipo"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="dialogo-titulo"
+    aria-describedby="dialogo-mensaje">
+
+    <h2 id="dialogo-titulo">AudioTeca</h2>
+
+    <p id="dialogo-mensaje">
+      {{ mensaje }}
+    </p>
+
+
+    <div class="dialogo-botones">
+
+      <button
+        *ngIf="tipo === 'confirmacion'"
+        class="btn-cancelar"
+        (click)="cancelar()">
+        Cancelar
+      </button>
+
+      <button
+        class="btn-aceptar"
+        (click)="cerrar()">
+        {{ tipo === 'confirmacion' ? 'Confirmar' : 'Aceptar' }}
+      </button>
+
+    </div>
+
+  </section>
+</div>

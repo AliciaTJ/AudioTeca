@@ -10,7 +10,7 @@ import { VideoDTO } from '../models/video-dto';
 })
 export class VideoService {
 
-private apiUrl = 'http://192.168.1.132:8080/api/audioteca';
+private apiUrl = 'http://192.168.1.128:8080/api/audioteca';
 
   constructor(private http: HttpClient) {}
 
@@ -53,6 +53,18 @@ incluirFavorito(idVideo: number): Observable<boolean> {
   return this.http.post<boolean>(
     `${this.apiUrl}/favorito/incluir`,
     null,
+    {
+      params: {
+        idVideo: idVideo
+      }
+    }
+  );
+}
+
+eliminarFavorito(idVideo: number): Observable<boolean> {
+  return this.http.delete<boolean>(
+    `${this.apiUrl}/favorito/eliminar`,
+
     {
       params: {
         idVideo: idVideo

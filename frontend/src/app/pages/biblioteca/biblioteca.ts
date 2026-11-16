@@ -5,6 +5,7 @@ import {
   ChangeDetectorRef,
   OnDestroy
 } from '@angular/core';
+
 import { Observable, Subscription, switchMap, take } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { Video } from '../../models/video';
@@ -12,27 +13,30 @@ import { VideoService } from '../../services/video.service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProgresoVideo } from '../../models/progreso-video';
 import { VideoDTO } from '../../models/video-dto';
+import { Dialogo } from '../../shared/dialogo/dialogo';
 declare var YT: any;
 
 @Component({
   selector: 'app-biblioteca',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, Dialogo],
   templateUrl: './biblioteca.html',
   styleUrl: './biblioteca.css',
 })
 export class Biblioteca implements OnInit, OnDestroy {
-
+mostrarDialogo: boolean = false;
   videos: VideoDTO[] = [];
 progresos: VideoDTO[] = [];
-
+mensajeDialogo: string = '';
   cargando = true;
   error = '';
-
+favorito: boolean = false;
+favoritos: number[] = [];
   player: any = null;
+  tipoDialogo: 'aceptar' | 'error' | 'confirmacion' = 'aceptar';
   idVideoActual: number | null = null;
   videoSeleccionado: VideoDTO | null = null;
-
+  seccion: string ='';
   private suscripcionRuta?: Subscription;
 
   constructor(
@@ -68,16 +72,20 @@ progresos: VideoDTO[] = [];
 
       this.cargando = true;
       this.error = '';
-
+      this.cargarFavoritos();
       let peticion: Observable<VideoDTO[]>;
 
       if (favoritos) {
+      this.seccion='Favoritos ❤';
         peticion = this.videoService.obtenerFavoritos();
       } else if (tipo) {
+        this.seccion = tipo;
         peticion = this.videoService.obtenerPorTipo(tipo);
         } else if (seguirviendo) {
+      this.seccion='Continuar viendo ▶';
         peticion = this.videoService.obtenerSeguirViendo();
       } else {
+      this.seccion='Biblioteca 🗂️';
         peticion = this.videoService.obtenerTodos();
       }
 
@@ -112,6 +120,17 @@ progresos: VideoDTO[] = [];
 
   }
 
+
+// CARGAR FAVORITOS
+
+cargarFavoritos():void{
+this.videoService.obtenerFavoritos().subscribe({
+  next: (videos) => {
+  console.log("se han cargado los favoritos");
+    this.favoritos = videos.map(video => video.id);
+  }
+});
+}
   // ABRIR VÍDEO
 
   abrirVideo(video: VideoDTO): void {
@@ -123,6 +142,7 @@ progresos: VideoDTO[] = [];
 
     this.videoSeleccionado = video;
     this.idVideoActual = video.id;
+   this.esFavorito(video.id);
 
     setTimeout(() => {
       this.inicializarReproductor(video);
@@ -359,26 +379,22 @@ private finalizarReproductor(): void {
   // ELIMINAR VÍDEO
 
   eliminarVideo(id: number): void {
-
     this.videoService.eliminarVideo(id).subscribe({
 
       next: () => {
-
         this.videos = this.videos.filter(video => video.id !== id);
 
         if (this.idVideoActual === id) {
-          this.cerrarReproductor();
+          this.finalizarReproductor();
         }
 
         console.log('Vídeo eliminado correctamente');
-        alert('Vídeo eliminado correctamente');
-
       },
 
       error: (error) => {
 
         console.error('Error al eliminar el vídeo:', error);
-        alert('El vídeo no ha podido eliminarse');
+        this.mostrarMensaje('El vídeo no ha podido eliminarse', 'error');
 
       }
 
@@ -436,20 +452,50 @@ console.log('URL recibida:', url);
   }
 
 }
-
+esFavorito(id: number): boolean {
+  return this.favoritos.includes(id);
+}
   // INCLUIR VÍDEO EN FAVORITOS
 
-  incluirFavoritos(id: number): void {
+alternarFavorito(id: number): void {
 
+if (this.esFavorito(id)){
+ this.videoService.eliminarFavorito(id).subscribe({
+
+      next: (resultado) => {
+
+        if (resultado) {
+          console.log('Vídeo eliminado de favoritos correctamente');
+          this.favoritos = this.favoritos.filter(favorito => favorito !== id);
+          this.cdf.markForCheck();
+
+        } else {
+        this.mostrarMensaje('El vídeo no ha podido incluirse en favoritos', 'error');
+        }
+
+      },
+
+      error: (error) => {
+
+      console.error('Error al incluir el vídeo:', error);
+      this.mostrarMensaje('Error de comunicación con el servidor', 'error');
+
+      }
+
+    });
+
+}else{
     this.videoService.incluirFavorito(id).subscribe({
 
       next: (resultado) => {
 
         if (resultado) {
           console.log('Vídeo incluido en favoritos correctamente');
-          alert('Vídeo añadido a favoritos');
+          this.favoritos = [...this.favoritos, id];
+          this.cdf.markForCheck();
+
         } else {
-          alert('El vídeo no ha podido incluirse en favoritos');
+        this.mostrarMensaje('El vídeo no ha podido incluirse en favoritos', 'error');
         }
 
       },
@@ -457,12 +503,32 @@ console.log('URL recibida:', url);
       error: (error) => {
 
         console.error('Error al incluir el vídeo:', error);
-        alert('Error de comunicación con el servidor');
+      this.mostrarMensaje('Error de comunicación con el servidor', 'error');
 
       }
 
     });
-
+}
   }
 
+
+/**
+Dialogo
+**/
+mostrarMensaje(
+  mensaje: string,
+  tipo: 'aceptar' | 'error' | 'confirmacion' = 'aceptar'
+): void {
+  this.mensajeDialogo = mensaje;
+  this.tipoDialogo = tipo;
+  this.mostrarDialogo = true;
+  this.cdf.detectChanges();
+}
+responderDialogo(confirmado: boolean): void {
+  this.mostrarDialogo = false;
+
+  if (confirmado && this.videoSeleccionado) {
+    this.eliminarVideo(this.videoSeleccionado.id);
+  }
+}
 }

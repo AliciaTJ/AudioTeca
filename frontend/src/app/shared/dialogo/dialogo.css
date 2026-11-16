@@ -1,0 +1,129 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: block;
+}
+.dialogo-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.dialogo {
+  background: #151923;
+  color: #ffffff;
+  border: 2px solid #64748b;
+  border-radius: 20px;
+  padding: 32px;
+  width: 100%;
+  max-width: 400px;
+    z-index: 10001;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+}
+
+.dialogo h2 {
+  font-size: 30px;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.dialogo p {
+  font-size: 24px;
+  line-height: 1.5;
+  margin-bottom: 32px;
+}
+
+.dialogo-botones {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-aceptar {
+  background: #166534;
+  color: white;
+  border: 2px solid #4ade80;
+  border-radius: 14px;
+  padding: 16px 32px;
+  font-size: 22px;
+  font-weight: bold;
+  min-height: 60px;
+  cursor: pointer;
+}
+
+.btn-aceptar:hover {
+  background: #15803d;
+}
+
+.btn-aceptar:focus-visible {
+  outline: 4px solid #ffffff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .dialogo {
+    padding: 24px;
+  }
+
+  .dialogo h2 {
+    font-size: 26px;
+  }
+
+  .dialogo p {
+    font-size: 22px;
+  }
+
+  .dialogo-botones {
+    justify-content: stretch;
+  }
+
+  .btn-aceptar {
+    width: 100%;
+  }
+}/* ACEPTAR: VERDE */
+ .dialogo-aceptar {
+   border-color: #4ade80;
+ }
+
+ .dialogo-aceptar .btn-aceptar {
+   background: #166534;
+   border-color: #4ade80;
+ }
+
+ /* ERROR: ROJO */
+ .dialogo-error {
+   border-color: #f87171;
+ }
+
+ .dialogo-error .btn-aceptar {
+   background: #991b1b;
+   border-color: #f87171;
+ }
+
+ /* CONFIRMACIÓN: AMARILLO */
+ .dialogo-confirmacion {
+   border-color: #facc15;
+ }
+
+ .dialogo-confirmacion .btn-aceptar {
+   background: #854d0e;
+   border-color: #facc15;
+ }
+
+ /* BOTÓN CANCELAR */
+ .btn-cancelar {
+   background: #334155;
+   color: white;
+   border: 2px solid #94a3b8;
+   border-radius: 14px;
+   padding: 16px 24px;
+   font-size: 22px;
+   font-weight: bold;
+   min-height: 60px;
+   cursor: pointer;
+   margin-right: 12px;
+ }

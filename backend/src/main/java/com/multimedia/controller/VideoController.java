@@ -145,6 +145,9 @@ public class VideoController {
 
 	@DeleteMapping("/eliminar")
 	private void eliminarVideo(@RequestParam long id) {
+		Long idUsuario = obtenerUsuarioAutenticado();
+		
+		usuarioService.eliminarFavorito(id, idUsuario);
 		videoService.eliminar(id);
 	}
 
@@ -165,6 +168,14 @@ public class VideoController {
 		 Long idUsuario = obtenerUsuarioAutenticado();
 		return  convertirADTO(usuarioService.obtenerFavoritos(idUsuario),idUsuario) ;
 	}
+	
+	@GetMapping("/favorito")
+	public boolean esFavorito(@RequestParam long idVideo) {
+		 Long idUsuario = obtenerUsuarioAutenticado();
+		return  usuarioService.esFavorito(idUsuario, idVideo);
+	}
+	
+	
 	//METODO TEMPORAL
 	private Long  obtenerUsuarioAutenticado() {
 		return 1L;

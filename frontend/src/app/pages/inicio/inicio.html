@@ -1,15 +1,13 @@
+<header class="cabecera">
 
 
-  <header class="cabecera">
-
-
-    <h1>AudioTeca</h1>
-    <p>Tu espacio de vídeos accesibles</p>
-  </header>
-  <main class="inicio">
+  <h1>AudioTeca</h1>
+  <p>Tu espacio de vídeos accesibles</p>
+</header>
+<main class="inicio">
   <section class="menu" aria-label="Menú principal">
 
-<a
+    <a
       class="boton-menu"
       routerLink="/biblioteca"
       aria-label="Abrir la biblioteca de vídeos">
@@ -25,14 +23,14 @@
       <span>Mis favoritos</span>
     </a>
 
-    <a class="boton-menu"  routerLink="/categorias"
-            aria-label="Abrir la biblioteca de vídeos por categorias">
+    <a class="boton-menu" routerLink="/categorias"
+       aria-label="Abrir la biblioteca de vídeos por categorias">
       <span class="icono" aria-hidden="true">🗂️</span>
       <span>Categorías</span>
     </a>
 
 
-    <a class="boton-menu"      [routerLink]="['/biblioteca']"
+    <a class="boton-menu" [routerLink]="['/biblioteca']"
        [queryParams]="{ seguirviendo: true }">
       <span class="icono" aria-hidden="true">▶️</span>
       <span>Continuar viendo</span>
@@ -43,20 +41,20 @@
   <section class="incluir" aria-label="incluir">
     <br/>
     <p>Incluir nuevo video:</p>
-    <input type="text" name="enlace" id ="url" #url>
+    <input type="text" name="enlace" id="url" #url>
 
-      <select
-        id="categoria"
-        name="categoria"
-        #categoria>
-        <option value="" selected disabled>Selecciona una categoría</option>
-        <option value="PELICULA">Película</option>
-        <option value="HISTORIA">Historia</option>
-        <option value="PODCAST">Podcast</option>
-        <option value="MUSICA">Música</option>
-        <option value="AUDIOLIBRO">Audiolibro</option>
-        <option value="OTROS">Otros</option>
-      </select>
+    <select
+      id="categoria"
+      name="categoria"
+      #categoria>
+      <option value="" selected disabled>Selecciona una categoría</option>
+      <option value="PELICULA">Película</option>
+      <option value="HISTORIA">Historia</option>
+      <option value="PODCAST">Podcast</option>
+      <option value="MUSICA">Música</option>
+      <option value="AUDIOLIBRO">Audiolibro</option>
+      <option value="OTROS">Otros</option>
+    </select>
 
 
     <button
@@ -67,4 +65,12 @@
     </button>
 
   </section>
+
+  <app-dialogo
+    *ngIf="mostrarDialogo"
+    [mensaje]="mensajeDialogo"
+    [tipo]="tipoDialogo"
+    (respuesta)="mostrarDialogo = false">
+  </app-dialogo>
+
 </main>
