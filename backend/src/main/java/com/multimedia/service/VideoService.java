@@ -4,10 +4,12 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import com.multimedia.entity.Tipo;
 import com.multimedia.entity.Video;
+import com.multimedia.exception.VideoExisteException;
 import com.multimedia.repository.VideoRepository;
 
 @Service
@@ -27,7 +29,7 @@ public class VideoService {
 	 * @return
 	 */
 	public List<Video> mostrarPorTipo(Tipo tipo) {
-		if (tipo == Tipo.OTROS) {
+		if (tipo == Tipo.OTROS || tipo==null) {
 			return videoRepository.buscarOtrosOSinCategoria();
 		} else {
 			return videoRepository.findByTipo(tipo);
@@ -72,6 +74,7 @@ public class VideoService {
 	 * @return
 	 */
 	public Video guardar(Video video) {
+		
 		return videoRepository.save(video);
 	}
 

@@ -22,14 +22,22 @@ public class ProgresoVideoService {
 	private final UsuarioRepository usuarioRepository;
 	private final VideoRepository videoRepository;
 
+	
 	public ProgresoVideoService(ProgresoVideoRepository progresoRepository, UsuarioRepository usuarioRepository,
 			VideoRepository videoRepository) {
-
 		this.progresoRepository = progresoRepository;
 		this.usuarioRepository = usuarioRepository;
 		this.videoRepository = videoRepository;
 	}
 
+	/**
+	 * Guarda el progreso del video por usuario, posicion e id de video
+	 * @param idUsuario
+	 * @param idVideo
+	 * @param posicion
+	 * @param duracion
+	 * @return Progresovideo
+	 */
 	@Transactional
 	public ProgresoVideo guardarProgreso(Long idUsuario, Long idVideo, Long posicion, Long duracion) {
 
@@ -50,6 +58,11 @@ public class ProgresoVideoService {
 		return progresoRepository.save(progreso);
 	}
 
+	/**
+	 * Carga los progresos de videos del usuario
+	 * @param idUsuario
+	 * @return Lista de progresos de video
+	 */
 	@Transactional(readOnly = true)
 	public List<ProgresoVideo> obtenerProgresos(Long idUsuario) {
 
@@ -58,12 +71,23 @@ public class ProgresoVideoService {
 				.toList();
 	}
 
+	/**
+	 * Elimina progreso de video 
+	 * @param idUsuario
+	 * @param idVideo
+	 */
 	@Transactional
 	public void eliminarProgreso(Long idUsuario, Long idVideo) {
 
 		progresoRepository.findByUsuarioIdAndVideoId(idUsuario, idVideo).ifPresent(progresoRepository::delete);
 	}
 	
+	/**
+	 * Obtener progreso de video individual por usuario e id
+	 * @param idUsuario
+	 * @param idVideo
+	 * @return Optional progreso video
+	 */
 	@Transactional
 	public Optional <ProgresoVideo> obtenerProgresosUsuarioVideo(Long idUsuario, Long idVideo){
 		return progresoRepository.findByUsuarioIdAndVideoId(idUsuario, idVideo);

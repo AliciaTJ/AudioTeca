@@ -130,7 +130,12 @@ public class VideoController {
                 idUsuario, idVideo);
     }
 
-
+/**
+ * Prepara ls datos obtenidos de youtube
+ * @param url
+ * @param ytVideo
+ * @return Video
+ */
 	private Video preparaDatosYoutube(String url, VideoMetadataDTO ytVideo) {
 		Video guardado = new Video();
 		guardado.setCanal(ytVideo.getCanal());
@@ -139,10 +144,14 @@ public class VideoController {
 		guardado.setDuracion(ytVideo.getDuracionSegundos());
 		guardado.setTitulo(ytVideo.getTitulo());
 		guardado.setUrlMiniatura(ytVideo.getUrlMiniatura());
-		guardado.setUrl(url);
+		guardado.setUrl(url.trim().replaceFirst("(?i)^(https?://)?m\\.", "$1"));
 		return guardado;
 	}
 
+	/**
+	 * Elimina video por id
+	 * @param id
+	 */
 	@DeleteMapping("/eliminar")
 	private void eliminarVideo(@RequestParam long id) {
 		Long idUsuario = obtenerUsuarioAutenticado();
@@ -151,24 +160,43 @@ public class VideoController {
 		videoService.eliminar(id);
 	}
 
+	/**
+	 * Añade video en favoritos por id
+	 * @param idVideo
+	 * @return boolean
+	 */
 	@PostMapping("/favorito/incluir")
 	public boolean incluirFavorito(@RequestParam long idVideo) {
 		 Long idUsuario = obtenerUsuarioAutenticado();
 		return usuarioService.incluirFavorito(idVideo, idUsuario);
 	}
 
+	/**
+	 * Elimina video de favoritos por id
+	 * @param idVideo
+	 * @return boolean
+	 */
 	@DeleteMapping("/favorito/eliminar")
 	public boolean eliminarFavorito(@RequestParam long idVideo) {
 		 Long idUsuario = obtenerUsuarioAutenticado();
 		return usuarioService.eliminarFavorito(idVideo, idUsuario);
 	}
 
+	/**
+	 * Muestra videos en favoritos
+	 * @return Lista de videos dto
+	 */
 	@GetMapping("/favoritos")
 	public List <VideoDTO> verFavoritos() {
 		 Long idUsuario = obtenerUsuarioAutenticado();
 		return  convertirADTO(usuarioService.obtenerFavoritos(idUsuario),idUsuario) ;
 	}
 	
+	/**
+	 * Comprueba si un video está en la lista de favoritos por id
+	 * @param idVideo
+	 * @return boolean
+	 */
 	@GetMapping("/favorito")
 	public boolean esFavorito(@RequestParam long idVideo) {
 		 Long idUsuario = obtenerUsuarioAutenticado();
@@ -176,10 +204,17 @@ public class VideoController {
 	}
 	
 	
-	//METODO TEMPORAL
+	//METODO TEMPORAL PARA OBTENER EL USUARIO
 	private Long  obtenerUsuarioAutenticado() {
 		return 1L;
 	}
+	
+	/**
+	 * Convierte una lista de videos en dto de videos
+	 * @param lista
+	 * @param usuario
+	 * @return Lista de dto de videos
+	 */
 	private List<VideoDTO> convertirADTO(List<Video> lista, Long usuario) {
 
 	    Usuario usuarioEncontrado = usuarioService.buscarUsuarioId(usuario)

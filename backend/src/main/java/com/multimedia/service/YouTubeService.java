@@ -94,6 +94,11 @@ public class YouTubeService {
         return dto;
     }
 
+    /**
+     * Extrae el id de la url de youtube
+     * @param url
+     * @return String
+     */
     private String extraerVideoId(String url) {
 
         Pattern patron = Pattern.compile(
@@ -101,6 +106,7 @@ public class YouTubeService {
                 + "(?:youtube\\.com/watch\\?v=|youtu\\.be/)"
                 + "([a-zA-Z0-9_-]{11})(?:[&?].*)?$");
 
+        url = url.trim().replaceFirst("(?i)^(https?://)?m\\.", "$1");
         Matcher matcher = patron.matcher(url.trim());
 
         if (!matcher.matches()) {
@@ -136,7 +142,7 @@ public class YouTubeService {
 
         int segundos = matcher.group(3) == null
                 ? 0 : Integer.parseInt(matcher.group(3));
-
+ 
         return horas * 3600 + minutos * 60 + segundos;
     }
 }

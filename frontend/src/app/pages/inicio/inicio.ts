@@ -30,7 +30,7 @@ tipoDialogo: 'aceptar' | 'error' | 'confirmacion' = 'aceptar';
     },
     error: (error) => {
           console.error('Error al incluir el vídeo:', error);
-            this.mostrarMensaje('El video no ha podido ser incluido', 'error');
+            this.mostrarMensaje(error.error.mensaje, 'error');
 
     }
 

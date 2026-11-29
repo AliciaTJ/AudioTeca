@@ -18,8 +18,8 @@ public class CorsConfig {
 		return new WebMvcConfigurer() {
 			@Override
 			public void addCorsMappings(CorsRegistry registry) {
-				registry.addMapping("/api/**").allowedOrigins("http://localhost:4200", "http://192.168.1.132:9000",
-						"http://192.168.1.132:4200")
+				registry.addMapping("/api/**").allowedOrigins("http://localhost:4200", "http://192.168.0.215:9000",
+						"http://192.168.1.128:4200", "http://192.168.0.215:4200", "http://localhost:4200")
 						.allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS");
 			}
 		};

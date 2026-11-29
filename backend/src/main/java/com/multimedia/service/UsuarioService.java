@@ -24,6 +24,13 @@ public class UsuarioService {
 		return usuarioRepository.findById(id);
 	}
 
+	/**
+	 * Incluye favorito por id
+	 * 
+	 * @param idVideo
+	 * @param idUsuario
+	 * @return boolean
+	 */
 	public boolean incluirFavorito(Long idVideo, Long idUsuario) {
 		Optional<Usuario> usuario = usuarioRepository.findById(idUsuario);
 		Optional<Video> video = videoRepository.findById(idVideo);
@@ -39,6 +46,13 @@ public class UsuarioService {
 		}
 	}
 
+	/**
+	 * Elimina favorito por id
+	 * 
+	 * @param idVideo
+	 * @param idUsuario
+	 * @return boolean
+	 */
 	public boolean eliminarFavorito(Long idVideo, Long idUsuario) {
 		Optional<Usuario> usuario = usuarioRepository.findById(idUsuario);
 		Optional<Video> video = videoRepository.findById(idVideo);
@@ -51,6 +65,12 @@ public class UsuarioService {
 		}
 	}
 
+	/**
+	 * Obtiene lista de favoritos por usuario
+	 * 
+	 * @param id
+	 * @return Lista favoritos
+	 */
 	public List<Video> obtenerFavoritos(Long id) {
 		Optional<Usuario> usuario = usuarioRepository.findById(id);
 		if (usuario.isEmpty()) {
@@ -61,22 +81,25 @@ public class UsuarioService {
 
 	}
 
-	public boolean esFavorito(Long id, Long idvideo){
-		
-		Optional <Usuario> usuario = usuarioRepository.findById(id);
-		Optional <Video> video= videoRepository.findById(idvideo);
-		
-		if (usuario.isEmpty()){
+	/**
+	 * Comprueba si un video es favorito
+	 * 
+	 * @param id
+	 * @param idvideo
+	 * @return boolean
+	 */
+	public boolean esFavorito(Long id, Long idvideo) {
+
+		Optional<Usuario> usuario = usuarioRepository.findById(id);
+		Optional<Video> video = videoRepository.findById(idvideo);
+
+		if (usuario.isEmpty()) {
 			return false;
-		
-		}else if ( video.isEmpty() ) {
-				return false;
-			
-		
-		}else {
+		} else if (video.isEmpty()) {
+			return false;
+		} else {
 			return usuario.get().getFavoritos().contains(video.get());
 		}
-	
+
 	}
 }
-
