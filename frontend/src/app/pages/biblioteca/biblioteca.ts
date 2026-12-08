@@ -5,13 +5,11 @@ import {
   ChangeDetectorRef,
   OnDestroy
 } from '@angular/core';
-
+import { YouTubeService } from '../../services/youtube.service';
 import { Observable, Subscription, switchMap, take } from 'rxjs';
 import { CommonModule } from '@angular/common';
-import { Video } from '../../models/video';
 import { VideoService } from '../../services/video.service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ProgresoVideo } from '../../models/progreso-video';
 import { VideoDTO } from '../../models/video-dto';
 import { Dialogo } from '../../shared/dialogo/dialogo';
 declare var YT: any;
@@ -24,14 +22,13 @@ declare var YT: any;
   styleUrl: './biblioteca.css',
 })
 export class Biblioteca implements OnInit, OnDestroy {
-mostrarDialogo: boolean = false;
+  mostrarDialogo: boolean = false;
   videos: VideoDTO[] = [];
-progresos: VideoDTO[] = [];
-mensajeDialogo: string = '';
+  progresos: VideoDTO[] = [];
+  mensajeDialogo: string = '';
   cargando = true;
   error = '';
-favorito: boolean = false;
-favoritos: number[] = [];
+  favoritos: number[] = [];
   player: any = null;
   tipoDialogo: 'aceptar' | 'error' | 'confirmacion' = 'aceptar';
   idVideoActual: number | null = null;
@@ -41,6 +38,7 @@ favoritos: number[] = [];
 
   constructor(
     private videoService: VideoService,
+    private youtubeService: YouTubeService,
     private route: ActivatedRoute,
     private cdf: ChangeDetectorRef
   ) {}
@@ -142,7 +140,7 @@ this.videoService.obtenerFavoritos().subscribe({
 
     this.videoSeleccionado = video;
     this.idVideoActual = video.id;
-   this.esFavorito(video.id);
+    this.esFavorito(video.id);
 
     setTimeout(() => {
       this.inicializarReproductor(video);
@@ -154,7 +152,7 @@ this.videoService.obtenerFavoritos().subscribe({
 
   async inicializarReproductor(video: VideoDTO): Promise<void> {
 
-    const youtubeId = this.extraerYoutubeId(video.video.url);
+    const youtubeId = this.youtubeService.extraerYoutubeId(video.video.url);
 
     if (!youtubeId) {
       this.error = 'No se ha podido identificar el vídeo de YouTube.';
@@ -170,37 +168,18 @@ this.videoService.obtenerFavoritos().subscribe({
 
     try {
 
-      await this.cargarApiYouTube();
+      await this.youtubeService.cargarApiYouTube();
 
       if (!this.videoSeleccionado) {
         return;
       }
 
-      this.player = new YT.Player('reproductor-youtube', {
-
-        videoId: youtubeId,
-
-        playerVars: {
-          autoplay: 1,
-          controls: 1,
-          rel: 0,
-          start: posicionInicial
-        },
-
-        events: {
-
-          onStateChange: (evento: any) => {
-
-            if (evento.data === YT.PlayerState.PAUSED) {
-              this.guardarProgresoActual();
-
-            }
-
-          }
-
-        }
-
-      });
+  this.player = this.youtubeService.crearReproductor(
+    'reproductor-youtube',
+    youtubeId,
+    posicionInicial,
+    () => this.guardarProgresoActual()
+  );
 
     } catch (error) {
 
@@ -210,54 +189,6 @@ this.videoService.obtenerFavoritos().subscribe({
     }
 
   }
-
-  // CARGAR API DE YOUTUBE
-
-  cargarApiYouTube(): Promise<void> {
-
-    return new Promise((resolve, reject) => {
-
-      if (typeof YT !== 'undefined' && YT.Player) {
-        resolve();
-        return;
-      }
-
-      const ventana = window as any;
-
-      const callbackAnterior = ventana.onYouTubeIframeAPIReady;
-
-      ventana.onYouTubeIframeAPIReady = () => {
-
-        if (typeof callbackAnterior === 'function') {
-          callbackAnterior();
-        }
-
-        resolve();
-
-      };
-
-      const scriptExistente = document.querySelector(
-        'script[src="https://www.youtube.com/iframe_api"]'
-      );
-
-      if (!scriptExistente) {
-
-        const script = document.createElement('script');
-
-        script.src = 'https://www.youtube.com/iframe_api';
-
-        script.onerror = () => {
-          reject(new Error('No se pudo cargar la API de YouTube'));
-        };
-
-        document.body.appendChild(script);
-
-      }
-
-    });
-
-  }
-
   // GUARDAR PROGRESO DEL VÍDEO
 
   guardarProgresoActual(): void {
@@ -402,56 +333,7 @@ private finalizarReproductor(): void {
 
   }
 
-// EXTRAER ID DE YOUTUBE
-private extraerYoutubeId(url: string): string | null {
-console.log('URL recibida:', url);
 
-  if (!url) {
-    return null;
-  }
-
-  try {
-
-    const direccion = new URL(url);
-    const host = direccion.hostname.replace(/^www\./, '');
-
-    // https://youtu.be/XXXXXXXXXXX
-    if (host === 'youtu.be') {
-      return direccion.pathname
-        .split('/')
-        .filter(Boolean)[0] ?? null;
-    }
-
-    // https://youtube.com/watch?v=XXXXXXXXXXX
-    if (
-      host === 'youtube.com' ||
-      host === 'm.youtube.com' ||
-      host === 'youtube-nocookie.com'
-    ) {
-
-      if (direccion.pathname === '/watch') {
-        return direccion.searchParams.get('v');
-      }
-
-      // https://youtube.com/embed/XXXXXXXXXXX
-      // https://youtube.com/shorts/XXXXXXXXXXX
-      const coincidencia = direccion.pathname.match(
-        /^\/(?:embed|shorts)\/([^/?]+)/
-      );
-
-      return coincidencia?.[1] ?? null;
-    }
-
-    return null;
-
-  } catch (error) {
-
-    console.error('URL de YouTube inválida:', url, error);
-    return null;
-
-  }
-
-}
 esFavorito(id: number): boolean {
   return this.favoritos.includes(id);
 }

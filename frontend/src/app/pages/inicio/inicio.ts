@@ -2,7 +2,7 @@ import { Component, ChangeDetectorRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { VideoService } from '../../services/video.service';
 import { Dialogo } from '../../shared/dialogo/dialogo';
-import { NgIf, NgClass,CommonModule  } from '@angular/common';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-inicio',
@@ -38,6 +38,8 @@ tipoDialogo: 'aceptar' | 'error' | 'confirmacion' = 'aceptar';
     });
 
     }
+
+
 /**
 Dialogo
 **/

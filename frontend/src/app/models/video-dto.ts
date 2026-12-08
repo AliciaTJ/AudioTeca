@@ -6,5 +6,5 @@ id: number;
   video: VideoMetadata;
   posicionSegundos: number;
   actualizadoEn: string | null;
-  tipo: String;
+  tipo: string;
 }

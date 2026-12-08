@@ -38,7 +38,10 @@ public class YouTubeService {
      */
     public VideoMetadataDTO obtenerMetadatos(String url)
             throws IOException, InterruptedException {
-
+    	 if (url == null ||  url.isBlank() ) {
+    		 throw new IllegalArgumentException(
+    		            "La URL no puede ser nula ni estar vacía");
+    	 }
         String videoId = extraerVideoId(url);
 
         String urlApi = "https://www.googleapis.com/youtube/v3/videos"

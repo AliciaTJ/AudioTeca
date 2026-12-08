@@ -153,7 +153,7 @@ public class VideoController {
 	 * @param id
 	 */
 	@DeleteMapping("/eliminar")
-	private void eliminarVideo(@RequestParam long id) {
+	public void eliminarVideo(@RequestParam long id) {
 		Long idUsuario = obtenerUsuarioAutenticado();
 		
 		usuarioService.eliminarFavorito(id, idUsuario);

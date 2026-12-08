@@ -3,14 +3,14 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Video } from '../models/video';
 import { VideoDTO } from '../models/video-dto';
-
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class VideoService {
 
-private apiUrl = 'http://192.168.0.215:8080/api/audioteca';
+private apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 
