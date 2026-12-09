@@ -11,6 +11,8 @@ jobs:
   backend:
     name: Backend - Spring Boot
     runs-on: ubuntu-latest
+     env:
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
 
     steps:
       - name: Descargar código
