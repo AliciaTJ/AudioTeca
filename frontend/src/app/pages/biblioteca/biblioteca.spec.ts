@@ -143,8 +143,8 @@ describe('Biblioteca', () => {
 it('llama a los servicios adecuados al alternar un favorito', () => {
   component.favoritos = [];
 
-  videoService.incluirFavorito.mockReturnValueOnce(of(undefined));
-  videoService.eliminarFavorito.mockReturnValueOnce(of(undefined));
+  videoService.incluirFavorito.mockReturnValueOnce(of(true));
+  videoService.eliminarFavorito.mockReturnValueOnce(of(true));
 
   component.alternarFavorito(1);
 
